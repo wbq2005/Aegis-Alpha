@@ -1,0 +1,44 @@
+app:
+  name: AegisAlpha
+  environment: local
+  log_level: INFO
+  database_path: data/aegis.duckdb
+  artifact_dir: artifacts
+
+portfolio:
+  initial_capital: "50000.00"
+  max_total_positions: 6
+  long_term_max_positions: 5
+  short_term_max_positions: 3
+  max_single_position_ratio: "0.20"
+  short_term_max_position_ratio: "0.10"
+  minimum_cash_ratio: "0.20"
+  board_lot_size: 100
+
+simulation:
+  commission_rate: "0.0003"
+  minimum_commission: "5.00"
+  stamp_duty_rate: "0.0005"
+  slippage_bps: 5
+
+data:
+  raw_path: data/raw
+  normalized_path: data/normalized
+  pit_snapshot_path: data/pit_snapshot
+  cache_path: data/cache
+  provider_priorities:
+    - akshare
+    - tushare
+  timeout_seconds: 20
+  retry_count: 2
+  backoff_seconds: 0.5
+  rate_limit_per_second: 2.0
+  cache_ttl_seconds: 86400
+  conflict_absolute_tolerance: "0.01"
+  conflict_relative_tolerance: "0.001"
+  degraded_mode: false
+  timezone: Asia/Shanghai
+
+llm:
+  provider: mock
+  model: deterministic-template

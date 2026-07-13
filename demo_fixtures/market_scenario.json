@@ -1,0 +1,71 @@
+{
+  "metadata": {
+    "fictional": true,
+    "purpose": "Phase 1 deterministic end-to-end demo"
+  },
+  "evidence": [
+    {
+      "evidence_id": "EVD-DEMO-001",
+      "stock_code": "600000.SH",
+      "source_type": "demo_market_data",
+      "source_name": "fictional fixture",
+      "source_url": null,
+      "event_time": "2026-07-10T15:00:00+08:00",
+      "published_time": "2026-07-10T15:05:00+08:00",
+      "fetched_time": "2026-07-10T15:20:00+08:00",
+      "known_at": "2026-07-10T15:20:00+08:00",
+      "raw_value": "fictional daily bar",
+      "normalized_value": "validated demo bar",
+      "reliability_level": 5,
+      "content_hash": "demo-hash-market-001"
+    },
+    {
+      "evidence_id": "EVD-DEMO-002",
+      "stock_code": "600000.SH",
+      "source_type": "demo_fundamentals",
+      "source_name": "fictional fixture",
+      "source_url": null,
+      "event_time": "2026-06-30T15:00:00+08:00",
+      "published_time": "2026-07-09T18:00:00+08:00",
+      "fetched_time": "2026-07-10T09:00:00+08:00",
+      "known_at": "2026-07-10T09:00:00+08:00",
+      "raw_value": "fictional factor inputs",
+      "normalized_value": "validated demo factors",
+      "reliability_level": 5,
+      "content_hash": "demo-hash-fundamental-002"
+    },
+    {
+      "evidence_id": "EVD-FUTURE-999",
+      "stock_code": "600000.SH",
+      "source_type": "demo_future_announcement",
+      "source_name": "future fixture for PIT rejection",
+      "source_url": null,
+      "event_time": "2026-07-11T10:00:00+08:00",
+      "published_time": "2026-07-11T10:05:00+08:00",
+      "fetched_time": "2026-07-11T10:10:00+08:00",
+      "known_at": "2026-07-11T10:10:00+08:00",
+      "raw_value": "must not be visible on signal date",
+      "normalized_value": null,
+      "reliability_level": 5,
+      "content_hash": "demo-hash-future-999"
+    }
+  ],
+  "snapshots": [
+    {
+      "stock_code": "600000.SH",
+      "stock_name": "示例股份（虚构）",
+      "as_of_time": "2026-07-10T15:30:00+08:00",
+      "close": "20.00",
+      "next_trading_day": "2026-07-13T09:30:00+08:00",
+      "next_open": "20.10",
+      "features": {
+        "momentum_20d": "12.00",
+        "volume_ratio": "1.20",
+        "quality_score": "72.00",
+        "growth_score": "69.00",
+        "valuation_score": "66.00"
+      },
+      "evidence_ids": ["EVD-DEMO-001", "EVD-DEMO-002"]
+    }
+  ]
+}

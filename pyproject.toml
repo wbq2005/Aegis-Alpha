@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aegis-alpha"
+version = "0.1.0"
+description = "Evidence-grounded, point-in-time, dual-horizon A-share research and paper-trading agent"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "AegisAlpha Contributors" }]
+dependencies = [
+  "duckdb>=1.2,<2",
+  "pydantic>=2.10,<3",
+  "PyYAML>=6,<7",
+  "tzdata>=2025.2",
+  "typer>=0.15,<1",
+]
+
+[project.optional-dependencies]
+api = ["fastapi>=0.115,<1", "uvicorn>=0.34,<1"]
+data = [
+  "akshare>=1.18.64,<2",
+  "tushare>=1.4,<2",
+]
+dev = [
+  "httpx>=0.28,<1",
+  "mypy>=1.14,<2",
+  "pre-commit>=4,<5",
+  "pytest>=8.3,<9",
+  "pytest-cov>=6,<7",
+  "ruff>=0.9,<1",
+  "types-PyYAML>=6.0.12",
+]
+
+[project.scripts]
+aegis = "apps.cli.main:app"
+
+[tool.setuptools]
+package-dir = {"" = "."}
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["packages*", "apps*"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-config --strict-markers -m 'not network'"
+testpaths = ["tests"]
+markers = [
+  "network: opt-in provider integration tests; excluded from default runs",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["RUF001"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+packages = ["packages", "apps"]
+exclude = ["tests"]
